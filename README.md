@@ -11,7 +11,9 @@ It is to the headers exchange what the topic exchange is to the direct exchange.
 
 ## Supported RabbitMQ Versions
 
-This plugin targets RabbitMQ 4.4.x.
+This branch (`v3.13.x`) targets RabbitMQ 3.13.x. For RabbitMQ 4.4.x, use the `main` branch.
+
+Releases for 3.13.x have a `-3.13` suffix, for example `v1.0.1-3.13`.
 
 ## Installation
 
@@ -73,13 +75,13 @@ The plugin is built inside a [rabbitmq-server](https://github.com/rabbitmq/rabbi
 checkout of the RabbitMQ series you target:
 
 ```bash
-git clone --depth 1 --branch v4.4.x https://github.com/rabbitmq/rabbitmq-server.git
-git clone https://github.com/Eshley2/rabbitmq-headers-regex-exchange.git \
+git clone --depth 1 --branch v3.13.x https://github.com/rabbitmq/rabbitmq-server.git
+git clone --branch v3.13.x https://github.com/Eshley2/rabbitmq-headers-regex-exchange.git \
     rabbitmq-server/deps/rabbitmq_headers_regex_exchange
 cd rabbitmq-server/deps/rabbitmq_headers_regex_exchange
 
 make dist DIST_AS_EZS=1                 # the .ez file ends up in plugins/
-make tests RABBITMQ_VERSION=4.4.0       # runs the Common Test suite
+make tests RABBITMQ_VERSION=3.13.7      # runs the Common Test suite
 ```
 
 `RABBITMQ_VERSION` is only needed with a shallow clone of rabbitmq-server: without

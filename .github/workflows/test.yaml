@@ -3,7 +3,7 @@ name: Test
 on:
   push:
     branches:
-      - main
+      - v3.13.x
   pull_request:
 
 jobs:
@@ -13,10 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         rabbitmq_branch:
-          - v4.4.x
+          - v3.13.x
         erlang_version:
-          - '27'
-          - '28'
+          - '26'
     steps:
       - name: Check out rabbitmq-server
         uses: actions/checkout@v4
@@ -33,12 +32,12 @@ jobs:
         uses: erlef/setup-beam@v1
         with:
           otp-version: ${{ matrix.erlang_version }}
-          elixir-version: '1.20'
+          elixir-version: '1.17'
 
       - name: Run tests
         # A shallow clone has no tags, so the broker would not report a
         # proper version and the plugin's version requirement would fail.
-        run: make -C deps/rabbitmq_headers_regex_exchange tests RABBITMQ_VERSION=4.4.0
+        run: make -C deps/rabbitmq_headers_regex_exchange tests RABBITMQ_VERSION=3.13.7
 
       - name: Upload test logs
         if: failure()

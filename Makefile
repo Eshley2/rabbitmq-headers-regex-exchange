@@ -2,7 +2,7 @@ PROJECT = rabbitmq_headers_regex_exchange
 PROJECT_DESCRIPTION = RabbitMQ Headers Regex Exchange
 
 define PROJECT_APP_EXTRA_KEYS
-	{broker_version_requirements, ["~4.4.0"]}
+	{broker_version_requirements, ["3.13.0"]}
 endef
 
 DEPS = rabbit_common rabbit

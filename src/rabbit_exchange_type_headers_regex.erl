@@ -139,15 +139,12 @@ validate_binding(_X, #binding{args = Args}) ->
         {longstr, <<"any-with-x">>} -> validate_patterns(Args, fun match_x/2);
         {longstr, Other} ->
             {error, {binding_invalid,
-                     "Invalid x-match field value ~ts; "
-                     "expected all, any, all-with-x, or any-with-x",
-                     [rabbit_misc:format_term(Other)]}};
+                     "Invalid x-match field value ~tp; "
+                     "expected all, any, all-with-x, or any-with-x", [Other]}};
         {Type, Other} ->
             {error, {binding_invalid,
-                     "Invalid x-match field type ~ts (value ~ts); "
-                     "expected longstr",
-                     [rabbit_misc:format_term(Type),
-                      rabbit_misc:format_term(Other)]}};
+                     "Invalid x-match field type ~tp (value ~tp); "
+                     "expected longstr", [Type, Other]}};
         undefined -> validate_patterns(Args, fun match/2)
     end.
 
