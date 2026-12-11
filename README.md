@@ -11,7 +11,10 @@ It is to the headers exchange what the topic exchange is to the direct exchange.
 
 ## Supported RabbitMQ Versions
 
-This plugin targets RabbitMQ 4.4.x.
+| RabbitMQ series | Branch    | Releases           |
+|-----------------|-----------|--------------------|
+| 4.4.x           | `main`    | `v1.0.1`           |
+| 3.13.x          | `v3.13.x` | `v1.0.1-3.13`      |
 
 ## Installation
 
