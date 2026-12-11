@@ -1,0 +1,14 @@
+*.beam
+/.erlang.mk/
+/cover/
+/deps/
+/doc/
+/ebin/
+/logs/
+/plugins/
+/plugins.lock
+/sbin/
+/sbin.lock
+/test/ct.cover.spec
+rabbitmq_headers_regex_exchange.d
+/debug/

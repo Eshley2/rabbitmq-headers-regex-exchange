@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out rabbitmq-server
+        uses: actions/checkout@v4
+        with:
+          repository: rabbitmq/rabbitmq-server
+          ref: v4.4.x
+
+      - name: Check out plugin
+        uses: actions/checkout@v4
+        with:
+          path: deps/rabbitmq_headers_regex_exchange
+          fetch-depth: 0
+
+      - name: Set up Erlang/OTP and Elixir
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27'
+          elixir-version: '1.20'
+
+      - name: Build plugin
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          make -C deps/rabbitmq_headers_regex_exchange dist DIST_AS_EZS=1 PROJECT_VERSION="$VERSION"
+          ls -l deps/rabbitmq_headers_regex_exchange/plugins/
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Built against RabbitMQ 4.4.x. Copy the .ez file into the plugins directory and run \`rabbitmq-plugins enable rabbitmq_headers_regex_exchange\`." \
+            "deps/rabbitmq_headers_regex_exchange/plugins/rabbitmq_headers_regex_exchange-${VERSION}.ez"
